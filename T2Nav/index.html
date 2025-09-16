@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T2-Nav: Algebraic-TopologyAware Temporal Graph Memory and Loop Detection for Zero-Shot Visual Navigation</title>
+  <meta name="description" content="T2-Nav project page: Algebraic-TopologyAware Temporal Graph Memory and Loop Detection for Zero-Shot Visual Navigation (under review at ICRA 2026)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020; /* deep-indigo */
+      --card: #10162a;
+      --muted: #98a2b3;
+      --text: #f8fafc;
+      --brand: #7c5cff; /* electric violet */
+      --brand-2: #22d3ee; /* cyan */
+      --ring: rgba(124,92,255,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.25), 0 0 0 1px rgba(124,92,255,.08) inset;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1020 0%,#0a0f1c 60%,#0d0f1a 100%);color:var(--text);font-family:"Inter",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--brand)}
+    .container{max-width:1120px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(160%) blur(10px);background:rgba(11,16,32,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+    .logo-mark{width:28px;height:28px;border-radius:10px;background:conic-gradient(from 120deg,var(--brand),var(--brand-2),var(--brand));box-shadow:0 0 28px rgba(34,211,238,.25)}
+    .nav a{color:#e2e8f0;text-decoration:none;font-weight:500;opacity:.9}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);padding:12px 16px;border-radius:14px;text-decoration:none;color:#f8fafc;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px rgba(124,92,255,.25)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent}
+    .btn .icon{width:18px;height:18px;opacity:.95}
+
+    .hero{padding:84px 0 48px}
+    .title{font-weight:800;line-height:1.05;font-size:clamp(28px,4vw,44px);letter-spacing:-.4px;margin:0}
+    .subtitle{color:var(--muted);font-size:clamp(14px,1.4vw,18px);max-width:880px;line-height:1.65;margin-top:14px}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.18);color:#c7d2fe;background:rgba(124,92,255,.1)}
+
+    .grid{display:grid;gap:22px}
+    .two{grid-template-columns:1fr;}
+    @media(min-width:900px){.two{grid-template-columns:1.1fr .9fr}}
+
+    .card{background:linear-gradient(180deg,#0f152b,#0b1020);border:1px solid rgba(255,255,255,.06);border-radius:18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 10px;font-size:20px}
+    .card .body{padding:18px}
+
+    .frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0c1226}
+    .frame .bar{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+    .dot{width:10px;height:10px;border-radius:999px;background:#ef4444}
+    .dot:nth-child(2){background:#f59e0b}
+    .dot:nth-child(3){background:#10b981}
+    .pdf{width:100%;height:min(70vh,720px);border:0;display:block}
+    .pdf-note{color:var(--muted);font-size:14px;margin-top:8px}
+
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:13px;color:#e5e7eb}
+
+    .bib{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;white-space:pre-wrap;background:#0a0f1f;border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:14px;color:#cbd5e1}
+
+    footer{margin-top:48px;padding:32px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><span class="logo-mark" aria-hidden></span> T2‑Nav</div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#paper">Paper</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Under review · ICRA 2026</span>
+      <h1 class="title">T2‑Nav: Algebraic‑TopologyAware Temporal Graph Memory and Loop Detection for Zero‑Shot Visual Navigation</h1>
+      <p class="subtitle">T2‑Nav introduces an <strong>algebraic‑topology‑aware temporal graph memory</strong> and an efficient <strong>loop‑detection mechanism</strong> to enable zero‑shot navigation from instance‑level goals. The method fuses scene memory with topological cues to reduce redundant exploration and improve success without training.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="https://github.com/fiyud/Unified.git" target="_blank" rel="noopener"> 
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.75.08-.74.08-.74 1.22.09 1.87 1.25 1.87 1.25 1.08 1.86 2.82 1.32 3.5 1.01.11-.78.42-1.32.76-1.63-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.9 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+          Code on GitHub
+        </a>
+        <a class="btn" href="#paper">Read Paper PDF</a>
+        <a class="btn" href="#results">Quick Results</a>
+      </div>
+      <div class="chips" style="margin-top:18px">
+        <span class="chip">Zero‑shot navigation</span>
+        <span class="chip">Temporal graph memory</span>
+        <span class="chip">Loop detection</span>
+        <span class="chip">Topology‑aware planning</span>
+      </div>
+    </section>
+
+    <section id="overview" class="grid two" style="margin-top:8px">
+      <div class="card">
+        <div class="body">
+          <h3>Method Overview</h3>
+          <p style="color:var(--muted);margin:8px 0 14px">Overview of T2-Nav system. (a) Multi-modalities inputs with GPS, pose and goal image specifying the target instance, RGBD input to construct a dynamic scene graph. (b) Graph Processing with RGBD images performs scene-goal matching to identify potential target instances, with green/red indicating success/failure. (c) Loop closure detection maintains a blacklist of locations. (d) TeRM provides temporal consistency for robust instance tracking. (d) The TeRM module maintains temporal consistency across consecutive scene graphs for robust instance tracking across varying viewpoints and environmental conditions. (e) The navigation pipeline generates occupancy maps, applies a deterministic local policy for obstacle avoidance, and outputs action decisions.</p>
+          <div class="frame">
+            <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <object class="pdf" data="material/overview.pdf" type="application/pdf">
+              <div class="body" style="padding:22px">
+                <p>PDF preview not supported in this browser. <a href="material/overview.pdf" download>Download overview.pdf</a></p>
+              </div>
+            </object>
+          </div>
+          <p class="pdf-note">File: <code>material/overview.pdf</code></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="body">
+          <h3>Highlights</h3>
+          <ul style="margin:10px 0 0 18px;line-height:1.7;color:#dbe3ef">
+            <li>Algebraic‑topology cues stabilize long‑horizon exploration.</li>
+            <li>Temporal graph memory reduces redundant frontier revisits.</li>
+            <li>Lightweight loop detection for efficient path selection.</li>
+            <li>Training‑free: plug‑and‑play with existing mapping stacks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" style="margin-top:24px">
+      <div class="card">
+        <div class="body">
+          <h3>Results</h3>
+          <p style="color:var(--muted);margin:8px 0 14px">Key quantitative and qualitative outcomes. See the figure set below.</p>
+          <div class="frame">
+            <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <object class="pdf" data="material/result.pdf" type="application/pdf">
+              <div class="body" style="padding:22px">
+                <p>PDF preview not supported in this browser. <a href="material/result.pdf" download>Download result.pdf</a></p>
+              </div>
+            </object>
+          </div>
+          <p class="pdf-note">File: <code>material/result.pdf</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="paper" style="margin-top:24px">
+      <div class="card">
+        <div class="body">
+          <h3>Paper</h3>
+          <p style="color:var(--muted);margin:8px 0 14px">Preprint (under review, ICRA 2026). Inline preview and direct download available below.</p>
+          <div class="frame">
+            <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <object class="pdf" data="material/paper.pdf" type="application/pdf">
+              <div class="body" style="padding:22px">
+                <p>PDF preview not supported in this browser. <a href="material/paper.pdf" download>Download paper.pdf</a></p>
+              </div>
+            </object>
+          </div>
+          <p class="pdf-note">File: <code>material/paper.pdf</code></p>
+          <div class="chips" style="margin-top:12px">
+            <a class="btn" href="material/paper.pdf" download>Download PDF</a>
+            <a class="btn" href="https://github.com/fiyud/Unified.git" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex" style="margin-top:24px">
+      <div class="card">
+        <div class="body">
+          <h3>BibTeX</h3>
+<pre class="bib">@inproceedings{t2nav_icra2026,
+  title     = {T2-Nav: Algebraic-TopologyAware Temporal Graph Memory and Loop Detection for Zero-Shot Visual Navigation},
+  author    = {},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2026},
+  note      = {under review},
+  url       = {https://github.com/fiyud/Unified}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="padding:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span>© <span id="y"></span> T2‑Nav.</span>
+          <span>Site theme: gradient‑glass · Built for GitHub Pages.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
